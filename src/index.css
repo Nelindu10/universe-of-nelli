@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #4F46E5;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #312E81;
+  --color-on-primary-container: #E0E7FF;
+  --color-primary-glow: #818CF8;
+
+  --color-secondary: #22D3EE;
+  --color-on-secondary: #082F49;
+  --color-secondary-container: #164E63;
+  --color-on-secondary-container: #CFFAFE;
+
+  --color-background: #0F172A;
+  --color-on-background: #F8FAFC;
+  --color-surface: #0F172A;
+  --color-surface-container-lowest: #0B1120;
+  --color-surface-container-low: #162033;
+  --color-surface-container: #1E293B;
+  --color-surface-container-high: #273549;
+  --color-on-surface: #F8FAFC;
+  --color-on-surface-variant: #94A3B8;
+
+  --color-outline: #475569;
+  --color-outline-variant: #334155;
+
+  --color-success: #34D399;
+  --color-on-success: #022C22;
+  --color-warning: #FBBF24;
+  --color-on-warning: #451A03;
+  --color-error: #F87171;
+  --color-on-error: #450A0A;
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-label: "DM Sans", sans-serif;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --ease-state-change: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

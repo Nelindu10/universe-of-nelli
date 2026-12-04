@@ -1,0 +1,693 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universe of Nelli — Digital Garden &amp; Personal Feed</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9758bbd789355bc2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#312E81',
+        'on-primary-container': '#E0E7FF',
+        'primary-glow': '#818CF8',
+        'secondary': '#22D3EE',
+        'on-secondary': '#082F49',
+        'secondary-container': '#164E63',
+        'on-secondary-container': '#CFFAFE',
+        'background': '#0F172A',
+        'on-background': '#F8FAFC',
+        'surface': '#0F172A',
+        'surface-container-lowest': '#0B1120',
+        'surface-container-low': '#162033',
+        'surface-container': '#1E293B',
+        'surface-container-high': '#273549',
+        'on-surface': '#F8FAFC',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#475569',
+        'outline-variant': '#334155',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '25px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-outline-variant/80 bg-surface/85 backdrop-blur-md">
+      <div class="max-w-[1360px] mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <!-- Left: Galaxy/Orbit Logo + Brand Title -->
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-md">
+          <span class="w-9 h-9 rounded-full bg-primary-container/80 border border-primary/50 flex items-center justify-center shadow-md shadow-primary/25">
+            <svg class="w-5 h-5 text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"></circle>
+              <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-28 12 12)"></ellipse>
+              <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(28 12 12)" opacity="0.55"></ellipse>
+              <circle cx="19.2" cy="8.4" r="1.3" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">Universe of Nelli</span>
+        </a>
+
+        <!-- Center: Pill-Shaped Search Bar -->
+        <div class="hidden md:flex flex-1 justify-center max-w-lg">
+          <!-- COMPONENT: searchbar-standard -->
+          <form id="universe-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full rounded-full bg-surface-container/90 border border-outline-variant focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant pl-gutter-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="universe-search-input" type="search" aria-label="Search my universe, notes, or experiments" placeholder="Search my universe, notes, or experiments..." class="w-full bg-transparent border-0 py-2 pl-gutter-sm pr-gutter-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0 focus:outline-none">
+            <button type="submit" aria-label="Submit search" class="sr-only">Search</button>
+          </form>
+        </div>
+
+        <!-- Right: + New Entry Button + Profile Avatar -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <!-- COMPONENT: button-primary -->
+          <button id="top-new-entry-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-2 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-lg shadow-primary/35 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-lg">+ New Entry</span>
+          </button>
+
+          <button type="button" aria-label="Nelli profile" class="w-9 h-9 rounded-full overflow-hidden border-2 border-outline-variant hover:border-secondary transition-colors duration-state-change cursor-pointer shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmMFB9Q7Zx72lzbw40Ae16XzCiJmgGG5EIeEtFvveg1J47-BA5jA192YIHIqNOqyf60WpP5ixiFdshNI910JmndzLdqeoGRe9310fn3UBBky0zLgjI8r2fHWA7uuQbZmxr0yLYNANz2t02jYd_2NnoooA9ezHuNTD3eAlhqAqlEJcHeNWAc0fA7DoO9P7a7WFh-DmgJzCjJX2T1CcUE-4XYl7xyf7bXJW7XHdvybYCvti_JtUuUA" alt="Nelli profile avatar" class="w-full h-full object-cover" data-stitch-original-src="89472bd3b4dfcaa3===../../images/nelli_avatar.jpg">
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Search + Category Strip (shown below lg) -->
+    <div class="lg:hidden border-b border-outline-variant/60 bg-surface-container-lowest/70 px-gutter-md py-gutter-sm flex flex-col gap-gutter-sm">
+      <div class="md:hidden">
+        <form role="search" class="relative flex items-center w-full rounded-full bg-surface-container border border-outline-variant focus-within:border-primary" onsubmit="event.preventDefault();">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant pl-gutter-md pointer-events-none" aria-hidden="true">search</span>
+          <input id="mobile-search-input" type="search" aria-label="Search my universe" placeholder="Search my universe, notes, or experiments..." class="w-full bg-transparent border-0 py-2 pl-gutter-sm pr-gutter-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0 focus:outline-none">
+        </form>
+      </div>
+      <div class="flex items-center gap-gutter-xs overflow-x-auto pb-1" id="mobile-category-bar">
+        <button type="button" data-filter="all" class="mobile-cat-btn shrink-0 px-gutter-md py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md">
+          <span data-design-text-token="label-md">All Posts</span>
+        </button>
+        <button type="button" data-filter="knowledge" class="mobile-cat-btn shrink-0 px-gutter-md py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md">
+          <span data-design-text-token="label-md">Knowledge Vault</span>
+        </button>
+        <button type="button" data-filter="experiments" class="mobile-cat-btn shrink-0 px-gutter-md py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md">
+          <span data-design-text-token="label-md">Experiments &amp; Skills</span>
+        </button>
+        <button type="button" data-filter="media" class="mobile-cat-btn shrink-0 px-gutter-md py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md">
+          <span data-design-text-token="label-md">Movie &amp; Media Thoughts</span>
+        </button>
+        <button type="button" data-filter="sparks" class="mobile-cat-btn shrink-0 px-gutter-md py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md">
+          <span data-design-text-token="label-md">Random Sparks</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main 3-Column Desktop Shell -->
+    <div class="flex-1 w-full max-w-[1360px] mx-auto px-gutter-md lg:px-page-margin py-gutter-lg grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_320px] gap-gutter-lg items-start">
+
+      <!-- Left Sidebar: Navigation & Categories -->
+      <aside class="hidden lg:flex flex-col justify-between sticky top-24 min-h-[calc(100vh-8rem)]">
+        <nav aria-label="Categories" class="flex flex-col gap-gutter-xs">
+          <button type="button" data-filter="all" class="sidebar-cat-btn w-full flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg bg-primary/15 border border-primary/40 text-on-surface font-label text-label-lg transition-colors duration-state-change cursor-pointer text-left">
+            <span class="material-symbols-outlined text-[20px] text-primary-glow" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome_mosaic</span>
+            <span data-design-text-token="label-lg">All Posts</span>
+          </button>
+
+          <button type="button" data-filter="knowledge" class="sidebar-cat-btn w-full flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 font-label text-label-lg transition-colors duration-state-change cursor-pointer text-left">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Knowledge Vault</span>
+          </button>
+
+          <button type="button" data-filter="experiments" class="sidebar-cat-btn w-full flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 font-label text-label-lg transition-colors duration-state-change cursor-pointer text-left">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">science</span>
+            <span data-design-text-token="label-lg">Experiments &amp; Skills</span>
+          </button>
+
+          <button type="button" data-filter="media" class="sidebar-cat-btn w-full flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 font-label text-label-lg transition-colors duration-state-change cursor-pointer text-left">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">movie</span>
+            <span data-design-text-token="label-lg">Movie &amp; Media Thoughts</span>
+          </button>
+
+          <button type="button" data-filter="sparks" class="sidebar-cat-btn w-full flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 font-label text-label-lg transition-colors duration-state-change cursor-pointer text-left">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-lg">Random Sparks</span>
+          </button>
+        </nav>
+
+        <!-- Bottom Left Sidebar: Public View / Admin Mode Toggle -->
+        <div class="pt-gutter-lg border-t border-outline-variant/60">
+          <!-- COMPONENT: toggle-label -->
+          <div data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded-lg bg-surface-container/70 border border-outline-variant">
+            <div class="flex flex-col">
+              <span id="mode-label-title" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Admin Mode</span>
+              <span id="mode-label-sub" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Public View / Admin Mode</span>
+            </div>
+            <button id="admin-mode-toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle Public View or Admin Mode" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <span id="admin-toggle-thumb" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-on-primary shadow transition duration-state-change ease-state-change translate-x-5"></span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Column: Main Activity Feed -->
+      <main class="flex flex-col gap-gutter-lg min-w-0">
+
+        <!-- Top Quick-Post Composer Box -->
+        <section aria-label="Quick-Post Composer" class="p-gutter-lg rounded-lg bg-surface-container/80 backdrop-blur-md border border-outline-variant shadow-sm">
+          <div class="flex items-start gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCmMFB9Q7Zx72lzbw40Ae16XzCiJmgGG5EIeEtFvveg1J47-BA5jA192YIHIqNOqyf60WpP5ixiFdshNI910JmndzLdqeoGRe9310fn3UBBky0zLgjI8r2fHWA7uuQbZmxr0yLYNANz2t02jYd_2NnoooA9ezHuNTD3eAlhqAqlEJcHeNWAc0fA7DoO9P7a7WFh-DmgJzCjJX2T1CcUE-4XYl7xyf7bXJW7XHdvybYCvti_JtUuUA" alt="Nelli" class="w-10 h-10 rounded-full object-cover border border-outline-variant shrink-0" data-stitch-original-src="89472bd3b4dfcaa3===../../images/nelli_avatar.jpg">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-md">
+              <textarea id="composer-input" rows="2" aria-label="What did you learn or experiment with today?" placeholder="What did you learn or experiment with today?" class="w-full bg-surface-container-low/80 border border-outline-variant/80 rounded-md p-gutter-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none resize-none"></textarea>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <button type="button" title="Attach Image" aria-label="Attach Image" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-on-surface-variant hover:text-secondary hover:bg-surface-container-high transition-colors duration-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">image</span>
+                    <span data-design-text-token="label-md" class="hidden sm:inline font-label text-label-md">Image</span>
+                  </button>
+                  <button type="button" title="Attach YouTube Link" aria-label="Attach YouTube Link" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-on-surface-variant hover:text-secondary hover:bg-surface-container-high transition-colors duration-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_display</span>
+                    <span data-design-text-token="label-md" class="hidden sm:inline font-label text-label-md">YouTube</span>
+                  </button>
+                  <button type="button" title="Add Progress Tracker" aria-label="Add Progress Tracker" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-on-surface-variant hover:text-secondary hover:bg-surface-container-high transition-colors duration-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">track_changes</span>
+                    <span data-design-text-token="label-md" class="hidden sm:inline font-label text-label-md">Progress</span>
+                  </button>
+                  <button type="button" title="Select Category Tag" aria-label="Select Category Tag" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-on-surface-variant hover:text-primary-glow hover:bg-surface-container-high transition-colors duration-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sell</span>
+                    <span data-design-text-token="label-md" class="hidden sm:inline font-label text-label-md">Category</span>
+                  </button>
+                </div>
+
+                <!-- COMPONENT: button-primary -->
+                <button id="composer-post-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-lg py-2 rounded-full bg-primary text-on-primary font-label text-label-lg shadow-md shadow-primary/30 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">Post</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Feed Stream -->
+        <div id="feed-stream" class="flex flex-col gap-gutter-lg">
+
+          <!-- Post Card 1: Experiment Type -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="experiments" data-visibility="public" class="feed-card p-gutter-lg rounded-lg bg-surface-container/80 backdrop-blur-md border border-outline-variant hover:border-outline transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <!-- COMPONENT: badge-category -->
+                <span data-component-id="badge-category" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/70 border border-primary/40 text-on-primary-container">
+                  <span class="material-symbols-outlined text-[14px] text-primary-glow" aria-hidden="true">science</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Experiments &amp; Skills</span>
+                </span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">2 hours ago</span>
+              </div>
+
+              <!-- COMPONENT: badge-success -->
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success/15 border border-success/30 text-success">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">public</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Public</span>
+              </span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">Mastering 25 Essential Knots</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Followed a step-by-step maritime &amp; bushcraft knot tutorial this morning and tested each one practically with 550 paracord. The bowline and taut-line hitch finally clicked once I practiced tying them blindfolded under tension.
+              </p>
+            </div>
+
+            <!-- Embedded Visual Progress Tracker -->
+            <div class="p-gutter-md rounded-md bg-surface-container-low/90 border border-outline-variant/80 flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">trending_up</span>
+                  <span id="knot-progress-label" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">14 / 25 Completed (56%)</span>
+                </div>
+                <!-- COMPONENT: button-secondary -->
+                <button id="update-progress-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-1 rounded-full bg-surface-container-high border border-outline-variant text-secondary font-label text-label-md hover:border-secondary/60 hover:bg-secondary-container/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
+                  <span data-design-text-token="label-md">+ Update Progress</span>
+                </button>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="56" aria-valuemin="0" aria-valuemax="100" id="knot-progress-bar-wrap">
+                <div id="knot-progress-fill" class="h-full rounded-full bg-secondary transition-all duration-surface-enter" style="width: 56%;"></div>
+              </div>
+            </div>
+
+            <!-- 2-Photo Grid Preview -->
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <div class="overflow-hidden rounded-md border border-outline-variant/70 bg-surface-container-low aspect-[4/3]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDIapV4daIOuoxXlTVb37Uf9oV0oFpvH-BPgCffXqC5sE3ptmL3QWV6lOY4h6YidY5_6fdWKc8HDB133K-gKBqvihEfx_fxajKy0G8WGVVRApoOBeSvlAzYH908_84MDRMnNeoO76rLprI94ByszzpXWh1j9gwesjLbT2UuvmUu36BFYgo1qD0c7q1QdOHl0GsNr5Gy08GGW__C2TosWubJOKrBJihHdxfUh8Z0NeSQytHSxoIrMQ" alt="Close-up of a tied bowline rope knot" class="w-full h-full object-cover hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="91e44de6457085f8===../../images/knot_bowline.jpg">
+              </div>
+              <div class="overflow-hidden rounded-md border border-outline-variant/70 bg-surface-container-low aspect-[4/3]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsY3JeuXizXwluSFD1AmRHYvOFpW5hKKQRZQBq3izdhKQv_bOdfhBEz1gXFwRn7-F4w4wNEdjtdXgqdfSEXe5zvlwpMHZq8b_4MknnaPnUocNeiv4xhXbnzSIsWOA2BLGo3QfHqDfFJXS4YRQ-d8gpzCQReX4i_RhZN_V_KMjCLSkXsFeYsGLK-SERL38j6fA6bHobH-Uw3ZP5b-zDi4NRsRlDsvbErhbVaA7KkFndzwE8AaVeB7V3JlI" alt="Close-up of a clove hitch knot on a dowel" class="w-full h-full object-cover hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="2a3c27a4449cd492===../../images/knot_clove_hitch.jpg">
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant/60 flex items-center justify-between">
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" aria-label="Edit post" title="Edit" class="admin-only-action inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                </button>
+                <button type="button" aria-label="Bookmark or Pin post" title="Bookmark / Pin" class="bookmark-btn inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant hover:text-secondary hover:bg-surface-container-high transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+                </button>
+                <button type="button" disabled aria-label="Comments coming soon" title="Comments coming soon" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant opacity-50 cursor-not-allowed">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble_outline</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Post Card 2: Knowledge Vault Type -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="knowledge" data-visibility="public" class="feed-card p-gutter-lg rounded-lg bg-surface-container/80 backdrop-blur-md border border-outline-variant hover:border-outline transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span data-component-id="badge-category" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/70 border border-primary/40 text-on-primary-container">
+                  <span class="material-symbols-outlined text-[14px] text-secondary" aria-hidden="true">menu_book</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Knowledge Vault</span>
+                </span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">Yesterday</span>
+              </div>
+
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success/15 border border-success/30 text-success">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">public</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Public</span>
+              </span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">Key Takeaways: Unlocking Deep Focus &amp; Mindset</h2>
+              <ul class="flex flex-col gap-1.5 pl-gutter-md list-disc text-on-surface-variant marker:text-secondary">
+                <li data-design-text-token="body-md" class="font-body text-body-md text-pretty">Protect the first 90 minutes of the morning for a single cognitively demanding problem before checking any inbox.</li>
+                <li data-design-text-token="body-md" class="font-body text-body-md text-pretty">Use a physical shutdown ritual—writing tomorrow&#39;s first micro-step—to stop attention residue overnight.</li>
+                <li data-design-text-token="body-md" class="font-body text-body-md text-pretty">Treat boredom during transitions as training for sustained concentration rather than a cue to reach for a feed.</li>
+              </ul>
+            </div>
+
+            <!-- Embedded YouTube Video Preview Card -->
+            <!-- COMPONENT: card-interactive -->
+            <a href="#youtube-preview" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group p-gutter-sm rounded-md bg-surface-container-low/90 border border-outline-variant hover:border-primary/60 transition-colors duration-state-change ease-state-change flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md">
+              <div class="relative w-full sm:w-44 aspect-video rounded-sm overflow-hidden bg-surface-container-high shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKMSsXhVL-i4HfP4CTkeXjxAeZEVCPEIgTyoqWQpeZ3uDdJjiorPNE6wc9qNB6xM0p6ZUdcWm-EpOGtGM4JUglOI1CeyGh0vlcFvdtkrqiw7SA8zR3MRlFtj9nCuMFgrioKGiwhVUcQqpHoqVLbSOze2i5nph6alwOb27zlWfkIbm_INyhZHMS-fEgqebvZsEaw-2LsQpOuk70C_63zuglDL1muMrEsTJ-B44v6vXQxNe8UWxJ1ap_UMhvBR_I" alt="YouTube thumbnail for Unlocking Deep Focus &amp; Mindset" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="57e5db805f097674===../../images/deep_focus_thumbnail.jpg">
+                <span class="absolute inset-0 flex items-center justify-center bg-surface-container-lowest/35">
+                  <span class="w-10 h-10 rounded-full bg-primary/90 text-on-primary flex items-center justify-center shadow-lg">
+                    <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                  </span>
+                </span>
+              </div>
+              <div class="flex flex-col gap-1 py-1 pr-gutter-sm min-w-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary uppercase tracking-wider">YouTube • 18:42</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface group-hover:text-primary-glow transition-colors">Unlocking Deep Focus &amp; The Architecture of Attention</h3>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Mindset Lab • Saved to Knowledge Vault</span>
+              </div>
+            </a>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant/60 flex items-center justify-between">
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" aria-label="Edit post" title="Edit" class="admin-only-action inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                </button>
+                <button type="button" aria-label="Bookmark or Pin post" title="Bookmark / Pin" class="bookmark-btn inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant hover:text-secondary hover:bg-surface-container-high transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+                </button>
+                <button type="button" disabled aria-label="Comments coming soon" title="Comments coming soon" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant opacity-50 cursor-not-allowed">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble_outline</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Post Card 3: Movie Thought Type -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="media" data-visibility="private" class="feed-card p-gutter-lg rounded-lg bg-surface-container/80 backdrop-blur-md border border-outline-variant hover:border-outline transition-colors duration-state-change ease-state-change flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span data-component-id="badge-category" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/70 border border-primary/40 text-on-primary-container">
+                  <span class="material-symbols-outlined text-[14px] text-primary-glow" aria-hidden="true">movie</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Movie &amp; Media Thoughts</span>
+                </span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">3 days ago</span>
+              </div>
+
+              <!-- COMPONENT: badge-warning -->
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning/15 border border-warning/30 text-warning">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">lock</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Private</span>
+              </span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">Reflections on Interstellar &amp; Time Dilation</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Rewatched the Miller&#39;s Planet sequence last night. What hits hardest isn&#39;t the orbital mechanics—it&#39;s how relativistic time turns every small hesitation into years of missed life back home. It makes you audit what you&#39;re spending your own hours on.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-xs pt-1">
+                <span data-component-id="badge-tag" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-secondary">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">#SciFi</span>
+                </span>
+                <span data-component-id="badge-tag" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-surface-container-high border border-outline-variant text-secondary">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">#Mindset</span>
+                </span>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant/60 flex items-center justify-between">
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" aria-label="Edit post" title="Edit" class="admin-only-action inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                </button>
+                <button type="button" aria-label="Bookmark or Pin post" title="Bookmark / Pin" class="bookmark-btn inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant hover:text-secondary hover:bg-surface-container-high transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+                </button>
+                <button type="button" disabled aria-label="Comments coming soon" title="Comments coming soon" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-on-surface-variant opacity-50 cursor-not-allowed">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble_outline</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+        </div>
+      </main>
+
+      <!-- Right Sidebar: Memory Dig & Universe Stats -->
+      <aside class="flex flex-col gap-gutter-lg lg:sticky lg:top-24">
+
+        <!-- Top Widget: Memory Dig (Gradient-Bordered Card) -->
+        <section aria-label="Memory Dig" class="p-gutter-xs rounded-xl bg-gradient-to-br from-primary via-secondary/70 to-primary/40 shadow-lg shadow-primary/15">
+          <div class="p-gutter-lg rounded-lg bg-surface-container/95 backdrop-blur-md flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">explore</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Dig a Memory</h2>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Rediscover a past thought or learning from your archive
+              </p>
+            </div>
+
+            <!-- Interactive Button -->
+            <!-- COMPONENT: button-with-icon -->
+            <button id="dig-memory-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-surface-container-high border border-primary/50 text-on-surface font-label text-label-lg hover:bg-primary hover:text-on-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">casino</span>
+              <span data-design-text-token="label-lg">Dig Random Memory</span>
+            </button>
+
+            <!-- Mini Preview Snippet from 6 Months Ago -->
+            <div id="memory-snippet-card" class="p-gutter-md rounded-md bg-surface-container-low/90 border border-outline-variant/80 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span id="memory-tag" data-design-text-token="label-sm" class="font-label text-label-sm text-primary-glow">Random Sparks</span>
+                <span id="memory-age" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant tabular-nums">6 months ago</span>
+              </div>
+              <h3 id="memory-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Analog Morning Pages</h3>
+              <p id="memory-excerpt" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Writing three handwritten pages before touching any screen clears mental static faster than any productivity app.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Widget: Universe Stats (2x2 Grid) -->
+        <section aria-label="Universe Stats" class="p-gutter-lg rounded-lg bg-surface-container/80 backdrop-blur-md border border-outline-variant flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Universe Stats</h2>
+          <div class="grid grid-cols-2 gap-gutter-sm items-stretch">
+            <!-- Stat 1 -->
+            <div class="h-full p-gutter-md rounded-md bg-surface-container-low/90 border border-outline-variant/70 hover:border-primary/50 transition-colors duration-state-change flex flex-col justify-between gap-1">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">48</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Entries</span>
+            </div>
+
+            <!-- Stat 2 -->
+            <div class="h-full p-gutter-md rounded-md bg-surface-container-low/90 border border-outline-variant/70 hover:border-secondary/50 transition-colors duration-state-change flex flex-col justify-between gap-1">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-secondary tabular-nums">12</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Experiments</span>
+            </div>
+
+            <!-- Stat 3 -->
+            <div class="h-full p-gutter-md rounded-md bg-surface-container-low/90 border border-outline-variant/70 hover:border-primary/50 transition-colors duration-state-change flex flex-col justify-between gap-1">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary-glow tabular-nums">156</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Learnings</span>
+            </div>
+
+            <!-- Stat 4 -->
+            <div class="h-full p-gutter-md rounded-md bg-surface-container-low/90 border border-outline-variant/70 hover:border-success/50 transition-colors duration-state-change flex flex-col justify-between gap-1">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-success tabular-nums">14-Day</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Streak</span>
+            </div>
+          </div>
+        </section>
+
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const feedCards = Array.from(document.querySelectorAll('.feed-card'));
+      const sidebarBtns = Array.from(document.querySelectorAll('.sidebar-cat-btn'));
+      const mobileBtns = Array.from(document.querySelectorAll('.mobile-cat-btn'));
+      const searchInput = document.getElementById('universe-search-input');
+      const mobileSearchInput = document.getElementById('mobile-search-input');
+
+      let activeCategory = 'all';
+      let searchQuery = '';
+      let isAdminMode = true;
+
+      function applyFilters() {
+        const q = searchQuery.trim().toLowerCase();
+        feedCards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          const vis = card.getAttribute('data-visibility');
+          const text = card.textContent.toLowerCase();
+          const matchesCat = activeCategory === 'all' || cat === activeCategory;
+          const matchesQuery = !q || text.includes(q);
+          const matchesMode = isAdminMode || vis === 'public';
+          card.style.display = matchesCat && matchesQuery && matchesMode ? 'flex' : 'none';
+        });
+      }
+
+      function setCategory(cat) {
+        activeCategory = cat;
+        sidebarBtns.forEach((btn) => {
+          const isMatch = btn.getAttribute('data-filter') === cat;
+          btn.className = isMatch
+            ? 'sidebar-cat-btn w-full flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg bg-primary/15 border border-primary/40 text-on-surface font-label text-label-lg transition-colors duration-state-change cursor-pointer text-left'
+            : 'sidebar-cat-btn w-full flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-lg border border-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 font-label text-label-lg transition-colors duration-state-change cursor-pointer text-left';
+        });
+        mobileBtns.forEach((btn) => {
+          const isMatch = btn.getAttribute('data-filter') === cat;
+          btn.className = isMatch
+            ? 'mobile-cat-btn shrink-0 px-gutter-md py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md'
+            : 'mobile-cat-btn shrink-0 px-gutter-md py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md';
+        });
+        applyFilters();
+      }
+
+      sidebarBtns.forEach((btn) => btn.addEventListener('click', () => setCategory(btn.getAttribute('data-filter'))));
+      mobileBtns.forEach((btn) => btn.addEventListener('click', () => setCategory(btn.getAttribute('data-filter'))));
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value;
+          applyFilters();
+        });
+      }
+      if (mobileSearchInput) {
+        mobileSearchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value;
+          applyFilters();
+        });
+      }
+
+      // Public View / Admin Mode Toggle
+      const adminToggle = document.getElementById('admin-mode-toggle');
+      const adminThumb = document.getElementById('admin-toggle-thumb');
+      const modeTitle = document.getElementById('mode-label-title');
+      const adminActions = Array.from(document.querySelectorAll('.admin-only-action'));
+
+      if (adminToggle) {
+        adminToggle.addEventListener('click', () => {
+          isAdminMode = !isAdminMode;
+          adminToggle.setAttribute('aria-checked', String(isAdminMode));
+          if (isAdminMode) {
+            adminToggle.classList.remove('bg-surface-container-high');
+            adminToggle.classList.add('bg-primary');
+            adminThumb.classList.remove('translate-x-0');
+            adminThumb.classList.add('translate-x-5');
+            modeTitle.textContent = 'Admin Mode';
+          } else {
+            adminToggle.classList.remove('bg-primary');
+            adminToggle.classList.add('bg-surface-container-high');
+            adminThumb.classList.remove('translate-x-5');
+            adminThumb.classList.add('translate-x-0');
+            modeTitle.textContent = 'Public View';
+          }
+          adminActions.forEach((el) => {
+            el.style.display = isAdminMode ? 'inline-flex' : 'none';
+          });
+          applyFilters();
+        });
+      }
+
+      // Interactive Progress Tracker (+ Update Progress)
+      let completedKnots = 14;
+      const totalKnots = 25;
+      const updateProgressBtn = document.getElementById('update-progress-btn');
+      const progressLabel = document.getElementById('knot-progress-label');
+      const progressFill = document.getElementById('knot-progress-fill');
+      const progressWrap = document.getElementById('knot-progress-bar-wrap');
+
+      if (updateProgressBtn) {
+        updateProgressBtn.addEventListener('click', () => {
+          completedKnots = completedKnots >= totalKnots ? 14 : completedKnots + 1;
+          const pct = Math.round((completedKnots / totalKnots) * 100);
+          progressLabel.textContent = completedKnots + ' / ' + totalKnots + ' Completed (' + pct + '%)';
+          progressFill.style.width = pct + '%';
+          progressWrap.setAttribute('aria-valuenow', String(pct));
+        });
+      }
+
+      // Dig Random Memory cycling
+      const memories = [
+        {
+          tag: 'Random Sparks',
+          age: '6 months ago',
+          title: 'Analog Morning Pages',
+          excerpt: 'Writing three handwritten pages before touching any screen clears mental static faster than any productivity app.'
+        },
+        {
+          tag: 'Knowledge Vault',
+          age: '8 months ago',
+          title: 'Feynman Technique in 5 Minutes',
+          excerpt: 'If you cannot explain a concept to a curious twelve-year-old without jargon, you found the exact gap to study next.'
+        },
+        {
+          tag: 'Experiments & Skills',
+          age: '11 months ago',
+          title: '30-Day Pour-Over Calibration',
+          excerpt: 'Dropping brew temperature to 92°C and grinding two clicks coarser removed all bitterness from washed Ethiopian beans.'
+        }
+      ];
+      let memoryIdx = 0;
+      const digBtn = document.getElementById('dig-memory-btn');
+      const memTag = document.getElementById('memory-tag');
+      const memAge = document.getElementById('memory-age');
+      const memTitle = document.getElementById('memory-title');
+      const memExcerpt = document.getElementById('memory-excerpt');
+
+      if (digBtn) {
+        digBtn.addEventListener('click', () => {
+          memoryIdx = (memoryIdx + 1) % memories.length;
+          const m = memories[memoryIdx];
+          memTag.textContent = m.tag;
+          memAge.textContent = m.age;
+          memTitle.textContent = m.title;
+          memExcerpt.textContent = m.excerpt;
+        });
+      }
+
+      // Top + New Entry button focuses composer
+      const topNewBtn = document.getElementById('top-new-entry-btn');
+      const composerInput = document.getElementById('composer-input');
+      if (topNewBtn && composerInput) {
+        topNewBtn.addEventListener('click', () => {
+          composerInput.focus();
+          composerInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+
+      // Bookmark toggle visual feedback
+      document.querySelectorAll('.bookmark-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const isSaved = btn.classList.toggle('text-secondary');
+          btn.classList.toggle('text-on-surface-variant', !isSaved);
+          if (icon) {
+            icon.style.fontVariationSettings = isSaved ? "'FILL' 1" : "'FILL' 0";
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

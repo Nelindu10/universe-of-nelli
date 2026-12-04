@@ -1,0 +1,6 @@
+{
+  "name": "Universe of Nelli",
+  "description": "Digital garden and personal feed for tracking experiments, knowledge vault notes, media reflections, and random sparks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
