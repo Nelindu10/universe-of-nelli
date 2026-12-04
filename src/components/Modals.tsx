@@ -1,9 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Globe,
+  KeyRound,
   Lock,
   Play,
   PlaySquare,
+  RefreshCw,
   Target,
   Upload,
   X,
@@ -23,13 +25,137 @@ import { extractYouTubeId } from './QuickComposer';
 import { SafeImage } from './SafeImage';
 
 /* =========================================================
+   0. Admin Mode 4-Digit PIN Modal
+   ========================================================= */
+interface AdminPinModalProps {
+  open: boolean;
+  onClose: () => void;
+  onVerified: (pin: string) => void;
+}
+
+export const AdminPinModal: React.FC<AdminPinModalProps> = ({
+  open,
+  onClose,
+  onVerified,
+}) => {
+  const [pin, setPin] = useState('');
+  const [error, setError] = useState('');
+  const inputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    setPin('');
+    setError('');
+    setTimeout(() => inputRef.current?.focus(), 40);
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  const expectedPin = import.meta.env.VITE_ADMIN_PIN || '2026';
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (pin.trim() !== expectedPin) {
+      setError('Incorrect 4-digit PIN. Please try again.');
+      return;
+    }
+    onVerified(pin.trim());
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-surface-container-lowest/85 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="admin-pin-title"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-sm rounded-xl bg-surface-container border border-outline-variant shadow-2xl p-6 flex flex-col gap-4"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="w-8 h-8 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center text-primary-glow">
+              <KeyRound className="w-4 h-4" aria-hidden="true" />
+            </span>
+            <h2 id="admin-pin-title" className="font-headline text-[17px] font-bold text-on-surface">
+              Unlock Admin Mode
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close PIN prompt"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high cursor-pointer"
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        <p className="text-[13px] leading-[19px] text-on-surface-variant">
+          Enter your 4-digit Admin PIN to view private entries and unlock creating, editing, and
+          deleting posts.
+        </p>
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+          <input
+            ref={inputRef}
+            type="password"
+            inputMode="numeric"
+            maxLength={4}
+            value={pin}
+            onChange={(e) => {
+              setPin(e.target.value.replace(/\D/g, '').slice(0, 4));
+              if (error) setError('');
+            }}
+            placeholder="••••"
+            aria-label="4-digit Admin PIN"
+            className="w-full bg-surface-container-low border border-outline-variant rounded-md px-4 py-2.5 text-center text-[20px] tracking-[0.5em] font-semibold text-on-surface placeholder:text-on-surface-variant/50 focus:border-primary focus:outline-none tabular-nums"
+          />
+
+          {error && (
+            <p role="alert" className="text-[12px] text-error font-medium">
+              {error}
+            </p>
+          )}
+
+          <div className="flex items-center justify-end gap-2 pt-1">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2 rounded-full border border-outline-variant text-[13px] font-medium text-on-surface-variant hover:text-on-surface cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={pin.length < 4}
+              className="px-5 py-2 rounded-full bg-primary text-on-primary text-[13px] font-semibold hover:bg-primary/90 cursor-pointer disabled:opacity-50"
+            >
+              Unlock
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+/* =========================================================
    1. Create New Entry Modal (+ New Entry button)
    ========================================================= */
 interface CreateEntryModalProps {
   open: boolean;
   defaultCategory: PostCategoryId;
   onClose: () => void;
-  onPublish: (post: Omit<FeedPost, 'id' | 'createdAt' | 'timestampLabel' | 'bookmarked'>) => void;
+  onPublish: (post: Omit<FeedPost, 'id' | 'createdAt' | 'timestampLabel' | 'bookmarked'>) => Promise<void>;
 }
 
 export const CreateEntryModal: React.FC<CreateEntryModalProps> = ({
@@ -46,11 +172,12 @@ export const CreateEntryModal: React.FC<CreateEntryModalProps> = ({
   const [ytUrl, setYtUrl] = useState('');
   const [ytTitle, setYtTitle] = useState('');
   const [ytChannel, setYtChannel] = useState('');
-  const [ytDuration, setYtDuration] = useState('15:00');
+  const [ytDuration] = useState('15:00');
   const [photos, setPhotos] = useState<PhotoAttachment[]>([]);
   const [enableProgress, setEnableProgress] = useState(false);
   const [progressCompleted, setProgressCompleted] = useState(0);
   const [progressTotal, setProgressTotal] = useState(10);
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (open) {
@@ -96,8 +223,9 @@ export const CreateEntryModal: React.FC<CreateEntryModalProps> = ({
     e.target.value = '';
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     const cleanTitle = title.trim();
     const cleanBody = body.trim();
     if (!cleanTitle && !cleanBody && photos.length === 0 && !ytUrl.trim()) return;
@@ -134,30 +262,35 @@ export const CreateEntryModal: React.FC<CreateEntryModalProps> = ({
         }
       : undefined;
 
-    onPublish({
-      category,
-      visibility,
-      title: cleanTitle || youtube?.title || 'New Garden Entry',
-      body: isBulletList ? undefined : cleanBody || undefined,
-      bullets: isBulletList ? lines.map((l) => l.replace(/^[-*]\s*/, '')) : undefined,
-      progress,
-      photos: photos.length > 0 ? photos : undefined,
-      youtube,
-      tags: parsedTags.length > 0 ? parsedTags : undefined,
-    });
+    setSubmitting(true);
+    try {
+      await onPublish({
+        category,
+        visibility,
+        title: cleanTitle || youtube?.title || 'New Garden Entry',
+        content: isBulletList ? undefined : cleanBody || undefined,
+        body: isBulletList ? undefined : cleanBody || undefined,
+        bullets: isBulletList ? lines.map((l) => l.replace(/^[-*]\s*/, '')) : undefined,
+        progress,
+        photos: photos.length > 0 ? photos : undefined,
+        youtube,
+        tags: parsedTags.length > 0 ? parsedTags : undefined,
+      });
 
-    // Reset & close
-    setTitle('');
-    setBody('');
-    setTagsText('');
-    setYtUrl('');
-    setYtTitle('');
-    setYtChannel('');
-    setPhotos([]);
-    setEnableProgress(false);
-    setProgressCompleted(0);
-    setProgressTotal(10);
-    onClose();
+      setTitle('');
+      setBody('');
+      setTagsText('');
+      setYtUrl('');
+      setYtTitle('');
+      setYtChannel('');
+      setPhotos([]);
+      setEnableProgress(false);
+      setProgressCompleted(0);
+      setProgressTotal(10);
+      onClose();
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -299,7 +432,7 @@ export const CreateEntryModal: React.FC<CreateEntryModalProps> = ({
             )}
           </div>
 
-          {/* Optional YouTube URL with automatic thumbnail preview */}
+          {/* Optional YouTube URL */}
           <div className="p-3 rounded-md bg-surface-container-low/80 border border-outline-variant flex flex-col gap-2.5">
             <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-on-surface-variant">
               <PlaySquare className="w-3.5 h-3.5 text-secondary" aria-hidden="true" />
@@ -413,9 +546,10 @@ export const CreateEntryModal: React.FC<CreateEntryModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-full bg-primary text-on-primary text-[13px] font-semibold hover:bg-primary/90 cursor-pointer shadow-md shadow-primary/30"
+              disabled={submitting}
+              className="px-5 py-2 rounded-full bg-primary text-on-primary text-[13px] font-semibold hover:bg-primary/90 cursor-pointer shadow-md shadow-primary/30 disabled:opacity-60"
             >
-              Publish Entry
+              {submitting ? 'Publishing...' : 'Publish Entry'}
             </button>
           </div>
         </form>
@@ -430,8 +564,8 @@ export const CreateEntryModal: React.FC<CreateEntryModalProps> = ({
 interface EditPostModalProps {
   post: FeedPost | null;
   onClose: () => void;
-  onSave: (updated: FeedPost) => void;
-  onDelete: (id: string) => void;
+  onSave: (updated: FeedPost) => Promise<void>;
+  onDelete: (id: string) => Promise<void>;
 }
 
 export const EditPostModal: React.FC<EditPostModalProps> = ({
@@ -448,6 +582,7 @@ export const EditPostModal: React.FC<EditPostModalProps> = ({
   const [completed, setCompleted] = useState(0);
   const [total, setTotal] = useState(0);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     if (!post) return;
@@ -455,7 +590,7 @@ export const EditPostModal: React.FC<EditPostModalProps> = ({
     if (post.bullets && post.bullets.length > 0) {
       setBody(post.bullets.map((b) => `- ${b}`).join('\n'));
     } else {
-      setBody(post.body || '');
+      setBody(post.content ?? post.body ?? '');
     }
     setCategory(post.category);
     setVisibility(post.visibility);
@@ -463,6 +598,7 @@ export const EditPostModal: React.FC<EditPostModalProps> = ({
     setCompleted(post.progress?.completed ?? 0);
     setTotal(post.progress?.total ?? 0);
     setConfirmDelete(false);
+    setBusy(false);
   }, [post]);
 
   useEffect(() => {
@@ -476,8 +612,9 @@ export const EditPostModal: React.FC<EditPostModalProps> = ({
 
   if (!post) return null;
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (busy) return;
     const lines = body
       .split('\n')
       .map((l) => l.trim())
@@ -491,23 +628,40 @@ export const EditPostModal: React.FC<EditPostModalProps> = ({
       .filter(Boolean)
       .map((t) => (t.startsWith('#') ? t : `#${t}`));
 
-    onSave({
-      ...post,
-      title: title.trim() || post.title,
-      category,
-      visibility,
-      body: isBulletList ? undefined : body.trim() || undefined,
-      bullets: isBulletList ? lines.map((l) => l.replace(/^[-*]\s*/, '')) : undefined,
-      tags: parsedTags.length > 0 ? parsedTags : undefined,
-      progress: post.progress
-        ? {
-            ...post.progress,
-            completed: Math.max(0, Math.min(completed, Math.max(1, total))),
-            total: Math.max(1, total),
-          }
-        : undefined,
-    });
-    onClose();
+    setBusy(true);
+    try {
+      await onSave({
+        ...post,
+        title: title.trim() || post.title,
+        category,
+        visibility,
+        content: isBulletList ? undefined : body.trim() || undefined,
+        body: isBulletList ? undefined : body.trim() || undefined,
+        bullets: isBulletList ? lines.map((l) => l.replace(/^[-*]\s*/, '')) : undefined,
+        tags: parsedTags.length > 0 ? parsedTags : undefined,
+        progress: post.progress
+          ? {
+              ...post.progress,
+              completed: Math.max(0, Math.min(completed, Math.max(1, total))),
+              total: Math.max(1, total),
+            }
+          : undefined,
+      });
+      onClose();
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await onDelete(post.id);
+      onClose();
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -630,6 +784,7 @@ export const EditPostModal: React.FC<EditPostModalProps> = ({
             {!confirmDelete ? (
               <button
                 type="button"
+                disabled={busy}
                 onClick={() => setConfirmDelete(true)}
                 className="px-3 py-1.5 rounded-md text-[13px] font-medium text-error hover:bg-error/10 cursor-pointer"
               >
@@ -639,16 +794,15 @@ export const EditPostModal: React.FC<EditPostModalProps> = ({
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => {
-                    onDelete(post.id);
-                    onClose();
-                  }}
-                  className="px-3 py-1.5 rounded-md bg-error text-on-error text-[12px] font-semibold cursor-pointer"
+                  disabled={busy}
+                  onClick={handleDelete}
+                  className="px-3 py-1.5 rounded-md bg-error text-on-error text-[12px] font-semibold cursor-pointer disabled:opacity-60"
                 >
-                  Confirm Delete
+                  {busy ? 'Deleting...' : 'Confirm Delete'}
                 </button>
                 <button
                   type="button"
+                  disabled={busy}
                   onClick={() => setConfirmDelete(false)}
                   className="px-2 py-1.5 text-[12px] text-on-surface-variant hover:text-on-surface cursor-pointer"
                 >
@@ -660,6 +814,7 @@ export const EditPostModal: React.FC<EditPostModalProps> = ({
             <div className="flex items-center gap-2 ml-auto">
               <button
                 type="button"
+                disabled={busy}
                 onClick={onClose}
                 className="px-4 py-2 rounded-full border border-outline-variant text-[13px] font-medium text-on-surface-variant hover:text-on-surface cursor-pointer"
               >
@@ -667,9 +822,10 @@ export const EditPostModal: React.FC<EditPostModalProps> = ({
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-full bg-primary text-on-primary text-[13px] font-semibold hover:bg-primary/90 cursor-pointer"
+                disabled={busy}
+                className="px-5 py-2 rounded-full bg-primary text-on-primary text-[13px] font-semibold hover:bg-primary/90 cursor-pointer disabled:opacity-60"
               >
-                Save Changes
+                {busy ? 'Saving...' : 'Save Changes'}
               </button>
             </div>
           </div>
@@ -686,7 +842,7 @@ interface MemoryDetailModalProps {
   memory: MemoryItem | null;
   isAdminMode: boolean;
   onClose: () => void;
-  onBringToFeed: (memory: MemoryItem) => void;
+  onBringToFeed: (memory: MemoryItem) => Promise<void>;
 }
 
 export const MemoryDetailModal: React.FC<MemoryDetailModalProps> = ({
@@ -695,6 +851,8 @@ export const MemoryDetailModal: React.FC<MemoryDetailModalProps> = ({
   onClose,
   onBringToFeed,
 }) => {
+  const [saving, setSaving] = useState(false);
+
   useEffect(() => {
     if (!memory) return;
     const onKey = (e: KeyboardEvent) => {
@@ -758,13 +916,19 @@ export const MemoryDetailModal: React.FC<MemoryDetailModalProps> = ({
           {isAdminMode && (
             <button
               type="button"
-              onClick={() => {
-                onBringToFeed(memory);
-                onClose();
+              disabled={saving}
+              onClick={async () => {
+                setSaving(true);
+                try {
+                  await onBringToFeed(memory);
+                  onClose();
+                } finally {
+                  setSaving(false);
+                }
               }}
-              className="px-4 py-2 rounded-full bg-primary text-on-primary text-[13px] font-semibold hover:bg-primary/90 cursor-pointer"
+              className="px-4 py-2 rounded-full bg-primary text-on-primary text-[13px] font-semibold hover:bg-primary/90 cursor-pointer disabled:opacity-60"
             >
-              Resurface to Feed
+              {saving ? 'Saving...' : 'Resurface to Feed'}
             </button>
           )}
         </div>
@@ -922,7 +1086,7 @@ interface ProfileModalProps {
   bookmarkCount: number;
   isAdminMode: boolean;
   onShowBookmarked: () => void;
-  onResetDemo: () => void;
+  onRefreshFeed: () => void;
 }
 
 export const ProfileModal: React.FC<ProfileModalProps> = ({
@@ -932,7 +1096,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
   bookmarkCount,
   isAdminMode,
   onShowBookmarked,
-  onResetDemo,
+  onRefreshFeed,
 }) => {
   useEffect(() => {
     if (!open) return;
@@ -1026,12 +1190,13 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
           <button
             type="button"
             onClick={() => {
-              onResetDemo();
+              onRefreshFeed();
               onClose();
             }}
-            className="w-full py-2 px-4 rounded-full bg-surface-container-high border border-outline-variant text-[13px] font-medium text-on-surface-variant hover:text-on-surface cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 py-2 px-4 rounded-full bg-surface-container-high border border-outline-variant text-[13px] font-medium text-on-surface-variant hover:text-on-surface cursor-pointer"
           >
-            Reset Feed to Defaults
+            <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Sync Feed from Database</span>
           </button>
         </div>
       </div>

@@ -29,14 +29,15 @@ export interface FeedPost {
   id: string;
   category: PostCategoryId;
   visibility: Visibility;
-  timestampLabel: string;
-  createdAt: number;
+  timestampLabel?: string;
+  createdAt: string | number;
   title: string;
+  content?: string;
   body?: string;
   bullets?: string[];
-  progress?: ProgressData;
+  progress?: ProgressData | null;
   photos?: PhotoAttachment[];
-  youtube?: YouTubeAttachment;
+  youtube?: YouTubeAttachment | null;
   tags?: string[];
   bookmarked: boolean;
 }

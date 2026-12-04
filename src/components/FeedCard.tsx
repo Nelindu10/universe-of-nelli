@@ -11,7 +11,7 @@ import {
   Plus,
   TrendingUp,
 } from 'lucide-react';
-import { CATEGORY_MAP } from '../data/initialData';
+import { CATEGORY_MAP, formatPostTimestamp } from '../data/initialData';
 import { FeedPost, PhotoAttachment, YouTubeAttachment } from '../types/universe';
 import { CategoryIcon } from './CategoryIcon';
 import { SafeImage } from './SafeImage';
@@ -21,7 +21,7 @@ interface FeedCardProps {
   isAdminMode: boolean;
   isHighlighted?: boolean;
   onToggleBookmark: (id: string) => void;
-  onSetProgress: (id: string, completed: number, total: number) => void;
+  onSetProgress: (id: string, completed: number, total: number) => Promise<void>;
   onEdit: (post: FeedPost) => void;
   onOpenPhoto: (photo: PhotoAttachment, postTitle: string) => void;
   onOpenVideo: (video: YouTubeAttachment, postTitle: string) => void;
@@ -39,8 +39,9 @@ export const FeedCard: React.FC<FeedCardProps> = ({
   onOpenVideo,
   onTagClick,
 }) => {
-  const catMeta = CATEGORY_MAP[post.category];
+  const catMeta = CATEGORY_MAP[post.category] || CATEGORY_MAP.sparks;
   const [editingProgress, setEditingProgress] = useState(false);
+  const [savingProgress, setSavingProgress] = useState(false);
   const [draftCompleted, setDraftCompleted] = useState(post.progress?.completed ?? 0);
   const [draftTotal, setDraftTotal] = useState(post.progress?.total ?? 1);
 
@@ -55,22 +56,36 @@ export const FeedCard: React.FC<FeedCardProps> = ({
     ? Math.round((post.progress.completed / Math.max(1, post.progress.total)) * 100)
     : 0;
 
-  const handleQuickStep = (delta: number) => {
-    if (!post.progress) return;
+  const displayBody = post.content ?? post.body;
+  const displayTime = formatPostTimestamp(post.createdAt, post.timestampLabel);
+
+  const handleQuickStep = async (delta: number) => {
+    if (!post.progress || savingProgress) return;
     const nextCompleted = Math.max(
       0,
       Math.min(post.progress.total, post.progress.completed + delta)
     );
     setDraftCompleted(nextCompleted);
-    onSetProgress(post.id, nextCompleted, post.progress.total);
+    setSavingProgress(true);
+    try {
+      await onSetProgress(post.id, nextCompleted, post.progress.total);
+    } finally {
+      setSavingProgress(false);
+    }
   };
 
-  const handleSaveInlineProgress = (e: React.FormEvent) => {
+  const handleSaveInlineProgress = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (savingProgress) return;
     const safeTotal = Math.max(1, draftTotal);
     const safeCompleted = Math.max(0, Math.min(draftCompleted, safeTotal));
-    onSetProgress(post.id, safeCompleted, safeTotal);
-    setEditingProgress(false);
+    setSavingProgress(true);
+    try {
+      await onSetProgress(post.id, safeCompleted, safeTotal);
+      setEditingProgress(false);
+    } finally {
+      setSavingProgress(false);
+    }
   };
 
   return (
@@ -98,7 +113,7 @@ export const FeedCard: React.FC<FeedCardProps> = ({
             </span>
           </span>
           <span className="font-label text-[12px] leading-[16px] font-medium tracking-[0.1px] text-on-surface-variant tabular-nums">
-            {post.timestampLabel}
+            {displayTime}
           </span>
         </div>
 
@@ -127,9 +142,9 @@ export const FeedCard: React.FC<FeedCardProps> = ({
           {post.title}
         </h2>
 
-        {post.body && (
+        {displayBody && (
           <p className="font-body text-[14px] leading-[21px] text-on-surface-variant text-pretty whitespace-pre-line">
-            {post.body}
+            {displayBody}
           </p>
         )}
 
@@ -217,17 +232,19 @@ export const FeedCard: React.FC<FeedCardProps> = ({
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
+                  disabled={savingProgress}
                   onClick={() => handleQuickStep(-1)}
                   aria-label="Decrement progress"
-                  className="w-7 h-7 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface hover:border-secondary cursor-pointer"
+                  className="w-7 h-7 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface hover:border-secondary cursor-pointer disabled:opacity-50"
                 >
                   <Minus className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
+                  disabled={savingProgress}
                   onClick={() => handleQuickStep(1)}
                   aria-label="Increment progress"
-                  className="w-7 h-7 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-secondary hover:border-secondary cursor-pointer"
+                  className="w-7 h-7 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-secondary hover:border-secondary cursor-pointer disabled:opacity-50"
                 >
                   <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
@@ -258,10 +275,11 @@ export const FeedCard: React.FC<FeedCardProps> = ({
                 </label>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary text-on-primary text-[12px] font-semibold hover:bg-primary/90 cursor-pointer"
+                  disabled={savingProgress}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary text-on-primary text-[12px] font-semibold hover:bg-primary/90 cursor-pointer disabled:opacity-50"
                 >
                   <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Save</span>
+                  <span>{savingProgress ? 'Saving...' : 'Save'}</span>
                 </button>
               </div>
             </form>

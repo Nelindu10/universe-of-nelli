@@ -23,7 +23,7 @@ import { SafeImage } from './SafeImage';
 
 interface QuickComposerProps {
   inputRef: React.RefObject<HTMLTextAreaElement | null>;
-  onPublish: (post: Omit<FeedPost, 'id' | 'createdAt' | 'timestampLabel' | 'bookmarked'>) => void;
+  onPublish: (post: Omit<FeedPost, 'id' | 'createdAt' | 'timestampLabel' | 'bookmarked'>) => Promise<void>;
   defaultCategory?: PostCategoryId;
 }
 
@@ -45,6 +45,7 @@ export const QuickComposer: React.FC<QuickComposerProps> = ({
   const [body, setBody] = useState('');
   const [isExpanded, setIsExpanded] = useState(false);
   const [activeTool, setActiveTool] = useState<ActiveTool>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const [category, setCategory] = useState<PostCategoryId>(defaultCategory);
   const [visibility, setVisibility] = useState<Visibility>('public');
@@ -134,7 +135,8 @@ export const QuickComposer: React.FC<QuickComposerProps> = ({
     setActiveTool(null);
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
+    if (submitting) return;
     const cleanBody = body.trim();
     const cleanTitle = title.trim();
     const pendingYoutube =
@@ -182,31 +184,37 @@ export const QuickComposer: React.FC<QuickComposerProps> = ({
         }
       : undefined;
 
-    onPublish({
-      category,
-      visibility,
-      title: derivedTitle,
-      body: isBulletList ? undefined : cleanBody || undefined,
-      bullets: isBulletList ? lines.map((l) => l.replace(/^[-*]\s*/, '')) : undefined,
-      progress: progressData,
-      photos: photos.length > 0 ? photos : undefined,
-      youtube: pendingYoutube,
-      tags: parsedTags.length > 0 ? parsedTags : undefined,
-    });
+    setSubmitting(true);
+    try {
+      await onPublish({
+        category,
+        visibility,
+        title: derivedTitle,
+        content: isBulletList ? undefined : cleanBody || undefined,
+        body: isBulletList ? undefined : cleanBody || undefined,
+        bullets: isBulletList ? lines.map((l) => l.replace(/^[-*]\s*/, '')) : undefined,
+        progress: progressData,
+        photos: photos.length > 0 ? photos : undefined,
+        youtube: pendingYoutube,
+        tags: parsedTags.length > 0 ? parsedTags : undefined,
+      });
 
-    setTitle('');
-    setBody('');
-    setPhotos([]);
-    setYoutube(undefined);
-    setYtUrl('');
-    setYtTitle('');
-    setYtChannel('');
-    setHasProgress(false);
-    setProgressCompleted(0);
-    setProgressTotal(10);
-    setTagsInput('');
-    setActiveTool(null);
-    setIsExpanded(false);
+      setTitle('');
+      setBody('');
+      setPhotos([]);
+      setYoutube(undefined);
+      setYtUrl('');
+      setYtTitle('');
+      setYtChannel('');
+      setHasProgress(false);
+      setProgressCompleted(0);
+      setProgressTotal(10);
+      setTagsInput('');
+      setActiveTool(null);
+      setIsExpanded(false);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -623,10 +631,11 @@ export const QuickComposer: React.FC<QuickComposerProps> = ({
 
             <button
               type="button"
+              disabled={submitting}
               onClick={handleSubmit}
-              className="inline-flex items-center justify-center px-gutter-lg py-2 rounded-full bg-primary text-on-primary font-label text-[14px] leading-[20px] font-semibold shadow-md shadow-primary/30 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-150 cursor-pointer"
+              className="inline-flex items-center justify-center px-gutter-lg py-2 rounded-full bg-primary text-on-primary font-label text-[14px] leading-[20px] font-semibold shadow-md shadow-primary/30 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-150 cursor-pointer disabled:opacity-60"
             >
-              <span>Post</span>
+              <span>{submitting ? 'Posting...' : 'Post'}</span>
             </button>
           </div>
         </div>
